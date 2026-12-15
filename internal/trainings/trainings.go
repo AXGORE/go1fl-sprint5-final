@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/Yandex-Practicum/tracker/internal/personaldata"
@@ -27,9 +28,6 @@ func (t *Training) Parse(datastring string) error {
 		return errors.New("invalid step count")
 	}
 	typ := parts[1]
-	if typ != "Бег" && typ != "Ходьба" {
-		return errors.New("unsupported training type")
-	}
 	duration, err := time.ParseDuration(parts[2])
 	if err != nil || duration <= 0 {
 		return errors.New("invalid training duration")
